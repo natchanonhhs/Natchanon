@@ -1,0 +1,27 @@
+{
+  "name": "natchanon",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "babel app.jsx --presets=@babel/preset-react --out-file app.js && tailwindcss -i ./tailwind.css -o ./styles.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/natchanonhhs/Natchanon.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/natchanonhhs/Natchanon/issues"
+  },
+  "homepage": "https://github.com/natchanonhhs/Natchanon#readme",
+  "dependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-react": "^7.27.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
