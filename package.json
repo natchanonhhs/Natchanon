@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "babel app.jsx --presets=@babel/preset-react --out-file app.js && tailwindcss -i ./tailwind.css -o ./styles.css --minify"
+    "build": "babel app.jsx --presets=@babel/preset-react --out-file app.js && tailwindcss -i ./tailwind.css -o ./styles.css --minify",
+    "deploy:rules": "firebase deploy --only firestore:rules"
   },
   "repository": {
     "type": "git",
