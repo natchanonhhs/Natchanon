@@ -5668,6 +5668,16 @@
       );
     }
 
+    function safeHttpUrl(u) {
+      try {
+        if (typeof u !== "string" || !u.trim()) return undefined;
+        const parsed = new URL(u, window.location.href);
+        return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : undefined;
+      } catch {
+        return undefined;
+      }
+    }
+
     // ==================== SECTION 5: INFORMATION SYSTEMS DIRECTORY ====================
     function SystemsSection({
       isDark,
@@ -5831,6 +5841,7 @@
                   filteredSites.map((site) => {
                     const isPrivate = site.visibility === "private";
                     const initial = (site.title || "W").charAt(0).toUpperCase();
+                    const safeUrl = safeHttpUrl(site.url);
 
                     return (
                       <div
@@ -5843,9 +5854,9 @@
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <a
-                            href={site.url || undefined}
-                            target={site.url ? "_blank" : undefined}
-                            rel={site.url ? "noopener noreferrer" : undefined}
+                            href={safeUrl}
+                            target={safeUrl ? "_blank" : undefined}
+                            rel={safeUrl ? "noopener noreferrer" : undefined}
                             onClick={() => playSound("click")}
                             className="flex items-center gap-4 sm:gap-6 flex-grow min-w-0"
                           >
@@ -5938,9 +5949,9 @@
                                 </button>
                               </>
                             ) : (
-                              site.url && (
+                              safeUrl && (
                                 <a
-                                  href={site.url}
+                                  href={safeUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={() => playSound("click")}
@@ -6031,6 +6042,7 @@
                 </label>
                 <input
                   type="email"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -6047,6 +6059,7 @@
                 <label className="block text-xs font-medium mb-1.5">รหัสผ่าน</label>
                 <input
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
